@@ -3,36 +3,36 @@
     <title>swiftlang/swift CHANGELOG.md</title>
     <link>https://github.com/swiftlang/swift/blob/main/CHANGELOG.md</link>
     <description>The commit history of the CHANGELOG.md in the swiftlang/swift repository.</description>
-    <pubDate>Mon, 30 Nov 2026 04:33:24 +0000</pubDate>
+    <pubDate>Tue, 01 Dec 2026 12:23:32 +0000</pubDate>
+    <item>
+      <title>[changelog] Describe SE-0558 (#94573) Changelog entry for [SE-0558](https:...</title>
+      <link>https://github.com/swiftlang/swift/commit/91908adc10cc75023e4de6a4d4629002db707473</link>
+      <description>[changelog] Describe SE-0558 (#94573)&#xA;&#xA;Changelog entry for&#xA;[SE-0558](https://swiftlang.github.io/swift-evolution/#?proposal=SE-0558),&#xA;implemented in https://github.com/swiftlang/swift/pull/92466</description>
+      <pubDate>Tue, 01 Dec 2026 09:41:03 +0000</pubDate>
+    </item>
+    <item>
+      <title>Add note about SE-0552 to the changelog. (#94812)</title>
+      <link>https://github.com/swiftlang/swift/commit/5a48d75030ad298346dadd790f11cfd755285512</link>
+      <description>Add note about SE-0552 to the changelog. (#94812)</description>
+      <pubDate>Tue, 01 Dec 2026 00:29:18 +0000</pubDate>
+    </item>
+    <item>
+      <title>Update CHANGELOG.md Clarify the wording around discarded/unused, and menti...</title>
+      <link>https://github.com/swiftlang/swift/commit/1c69f2a49ccf92059c8640eb3b5daf9ccf13ae02</link>
+      <description>Update CHANGELOG.md&#xA;&#xA;Clarify the wording around discarded/unused, and mention that explicitly&#xA;discarding always evaluated side-effecs.</description>
+      <pubDate>Mon, 30 Nov 2026 11:23:08 +0000</pubDate>
+    </item>
+    <item>
+      <title>[Sema] Always load discarded lvalues Not loading discarded lvalues results...</title>
+      <link>https://github.com/swiftlang/swift/commit/bc35a27095f3a831ce686b4c66849ac8f231f7e0</link>
+      <description>[Sema] Always load discarded lvalues&#xA;&#xA;Not loading discarded lvalues results in quite confusing behavior&#xA;where side effects may or may not be evaluated based on the mutability&#xA;of the storage you&#39;re accessing. We should always be performing these&#xA;side-effects, SILGen already knows how to eliminate loads that it&#xA;knows to be side-effect free (though even this is kind of odd -- &#xA;seems like it should just be left to the optimizer).&#xA;&#xA;rdar://193835246</description>
+      <pubDate>Sun, 29 Nov 2026 22:58:26 +0000</pubDate>
+    </item>
     <item>
       <title>[changelog] Explain change in escalation handler semantics</title>
       <link>https://github.com/swiftlang/swift/commit/2b877e49e5405898793c5da90b6af88403bd4b3a</link>
       <description>[changelog] Explain change in escalation handler semantics</description>
       <pubDate>Fri, 20 Nov 2026 13:04:12 +0000</pubDate>
-    </item>
-    <item>
-      <title>[Concurrency] Introduce a split continuation This PR implements [SE-0564: ...</title>
-      <link>https://github.com/swiftlang/swift/commit/6c557eb9a60a885dd57183ff73324c4c84ed675c</link>
-      <description>[Concurrency] Introduce a split continuation&#xA;&#xA;This PR implements [SE-0564: Split continuations](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0564-split-continuations.md).&#xA;&#xA;`withContinuation`&#39;s synchronous-body form couples creating a continuation with awaiting it. When creating continuations it is common to want to setup cancellation and escalation handlers as well. With the current form the only way to do this is by setting up the handlers around the `withContinuation` method. However, this leads to hard to handle races where the cancellation handler can be called before the continuation is even created. Furthermore, it also makes state tracking harder and forces developers to create an id or another token that can be used as an identity for the continuation and the handlers.&#xA;&#xA;This PR adds a split form of `withContinuation` whose body is `async` and receives both halves of one continuation. The existing `Continuation` that is used for resuming and a new `ContinuationWaiter` that is used for waiting. The waiter is a `~Copyable` and `~Escapable` type that must be `wait()`ed on by the end of the `withContinuation` scope. It enforces this invariant by trapping in `deinit` similar to what `Continuation` does. Its `wait` methods can install cancellation and escalation handlers that are only active while the task is suspended on the continuation.&#xA;&#xA;In addition to this, the PR adds new `resumeSynchronously` methods to `Continuation`, `UnsafeContinuation` and `CheckedContinuation` where we pass in the execution context. This is meant to be used by executors so that they can resume continuations and donate their context if possible. To support this, regular continuations now record the executor the task suspends on instead of always the generic executor.&#xA;&#xA;Lastly, priority escalation handlers, including the one of `withTaskPriorityEscalationHandler`, are now called once with the task&#39;s current priority when they are installed. This closes a race where an escalation that happens before the handler is installed is never reported.&#xA;&#xA;Since this is re-using the existing `Continuation` type we need to make sure that existing code that handles them keeps working if they get a `Continuation` passed that was created by the new `withContinuation` method. There are a few technical challenges with that, that influence the implementation:&#xA;&#xA;- A split continuation cannot put the task into an awaiting state right away. Instead this only happens when the waiter is `wait()`ed on.&#xA;- The current continuation has a reference to the existing task and assumes the offset of the resume context from it. A split continuation needs to match this so that an ordinary `resume` works. This is achieved by laying out the split continuation header similar to how an `AsyncTask` is laid out so that the existing `resume` methods continue to work.&#xA;- The split continuation header has a marker in the beginning allowing the resume methods to identify it.</description>
-      <pubDate>Wed, 18 Nov 2026 17:05:38 +0000</pubDate>
-    </item>
-    <item>
-      <title>[Sema] Diagnose likely-unsound script var forward references Emit an error...</title>
-      <link>https://github.com/swiftlang/swift/commit/14095dae10a8a729fbad4e0fd6cfff37d471f5c6</link>
-      <description>[Sema] Diagnose likely-unsound script var forward references&#xA;&#xA;Emit an error for a forward reference to a global script-mode variable&#xA;that is likely to be unsound. This handles cases where the variable is&#xA;stored, and the reference is made at the top level before the&#xA;declaration. Such uses would otherwise have likely read uninitialized&#xA;memory. &#xA;&#xA;The only way such a reference could have been used in a sound way is&#xA;by also initializing it before declaration, e.g:&#xA;&#xA;```&#xA;x = 1&#xA;print(x)&#xA;let x: Int&#xA;```&#xA;&#xA;But source compatibility testing has shown this to be incredibly rare,&#xA;testing across both the source compat suite and internal Swift&#xA;projects at Apple has only turned up a single case so far.&#xA;&#xA;Uses within closures and functions are unfortunately more common so&#xA;cannot be outright banned for now.&#xA;&#xA;Note that this checking doesn&#39;t help with cross-file cases, ultimately&#xA;we still need to properly fix script-mode variables such that they are&#xA;consistently treated as either local or global variables. Such a&#xA;change will be quite source breaking though, this patch at least&#xA;allows us to diagnose the majority of cases in the mean time.&#xA;&#xA;### Why not diagnose in SIL?&#xA;&#xA;SILGen already emits `mark_uninitialized` and `mark_function_escape`&#xA;instructions for script-mode variables which allows use-before-init&#xA;to be diagnosed by DefiniteInitialization, however this only works&#xA;when the use actually follows the declaration. In principe we could&#xA;adjust the SILGen here to emit these mark instructions at the start of&#xA;`main`, which would let us more precisely diagnose _only_ the unsound&#xA;cases. However the fact that we allow these forward references is also&#xA;generally problematic in Sema, e.g:&#xA;&#xA;```&#xA;print(a)&#xA;guard let b = 3 as Int? else {}&#xA;let a = b&#xA;```&#xA;&#xA;This currently crashes the compiler since the forward reference to `a`&#xA;kicks lazy type-checking, which type-checks the statement condition.&#xA;This then results in us attempting to type-check the condition&#xA;multiple times. Such code would already be invalid if in a local&#xA;context such as a function. In principe we could defensively guard&#xA;against these cases, but I would rather just eliminate them entirely.&#xA;&#xA;Forum post to follow.</description>
-      <pubDate>Fri, 30 Oct 2026 12:17:25 +0000</pubDate>
-    </item>
-    <item>
-      <title>Enable file defaults by default Resolves rdar://187699895</title>
-      <link>https://github.com/swiftlang/swift/commit/2f1f20238ba7b7b3265f0859c595e92691e2a182</link>
-      <description>Enable file defaults by default&#xA;&#xA;Resolves rdar://187699895</description>
-      <pubDate>Wed, 14 Oct 2026 16:23:34 +0000</pubDate>
-    </item>
-    <item>
-      <title>[SE-0551, stdlib] Form a single-element Span over a value (#88152) Form a ...</title>
-      <link>https://github.com/swiftlang/swift/commit/8bcc060b07b534b5ed0dbed20540e2ee7f2f6f56</link>
-      <description>[SE-0551, stdlib] Form a single-element Span over a value (#88152)&#xA;&#xA;Form a Span over the value in any binding, and a MutableSpan over any&#xA;mutable binding.&#xA;&#xA;Implements the change proposed in&#xA;[SE-0551](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0551-span-of-one.md).&#xA;&#xA;Addresses rdar://156165923 and rdar://167869600</description>
-      <pubDate>Mon, 12 Oct 2026 18:06:04 +0000</pubDate>
     </item>
   </channel>
 </rss>
