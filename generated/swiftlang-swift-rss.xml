@@ -3,7 +3,19 @@
     <title>swiftlang/swift CHANGELOG.md</title>
     <link>https://github.com/swiftlang/swift/blob/main/CHANGELOG.md</link>
     <description>The commit history of the CHANGELOG.md in the swiftlang/swift repository.</description>
-    <pubDate>Tue, 08 Dec 2026 08:42:22 +0000</pubDate>
+    <pubDate>Wed, 09 Dec 2026 08:01:14 +0000</pubDate>
+    <item>
+      <title>move to UpcomingFeature ObjCAsyncBridgeImmediateTask</title>
+      <link>https://github.com/swiftlang/swift/commit/0c116b58a13726a696314d6ba9640fa613a9eb4a</link>
+      <description>move to UpcomingFeature ObjCAsyncBridgeImmediateTask</description>
+      <pubDate>Tue, 08 Dec 2026 20:25:49 +0000</pubDate>
+    </item>
+    <item>
+      <title>cleanups and add CHANGELOG entry</title>
+      <link>https://github.com/swiftlang/swift/commit/177d710da6d1601680ef395a863115c87e829261</link>
+      <description>cleanups and add CHANGELOG entry</description>
+      <pubDate>Tue, 08 Dec 2026 20:25:49 +0000</pubDate>
+    </item>
     <item>
       <title>[changelog] Describe SE-0558 (#94573) Changelog entry for [SE-0558](https:...</title>
       <link>https://github.com/swiftlang/swift/commit/91908adc10cc75023e4de6a4d4629002db707473</link>
@@ -21,18 +33,6 @@
       <link>https://github.com/swiftlang/swift/commit/1c69f2a49ccf92059c8640eb3b5daf9ccf13ae02</link>
       <description>Update CHANGELOG.md&#xA;&#xA;Clarify the wording around discarded/unused, and mention that explicitly&#xA;discarding always evaluated side-effecs.</description>
       <pubDate>Mon, 30 Nov 2026 11:23:08 +0000</pubDate>
-    </item>
-    <item>
-      <title>[Sema] Always load discarded lvalues Not loading discarded lvalues results...</title>
-      <link>https://github.com/swiftlang/swift/commit/bc35a27095f3a831ce686b4c66849ac8f231f7e0</link>
-      <description>[Sema] Always load discarded lvalues&#xA;&#xA;Not loading discarded lvalues results in quite confusing behavior&#xA;where side effects may or may not be evaluated based on the mutability&#xA;of the storage you&#39;re accessing. We should always be performing these&#xA;side-effects, SILGen already knows how to eliminate loads that it&#xA;knows to be side-effect free (though even this is kind of odd -- &#xA;seems like it should just be left to the optimizer).&#xA;&#xA;rdar://193835246</description>
-      <pubDate>Sun, 29 Nov 2026 22:58:26 +0000</pubDate>
-    </item>
-    <item>
-      <title>[changelog] Explain change in escalation handler semantics</title>
-      <link>https://github.com/swiftlang/swift/commit/2b877e49e5405898793c5da90b6af88403bd4b3a</link>
-      <description>[changelog] Explain change in escalation handler semantics</description>
-      <pubDate>Fri, 20 Nov 2026 13:04:12 +0000</pubDate>
     </item>
   </channel>
 </rss>
