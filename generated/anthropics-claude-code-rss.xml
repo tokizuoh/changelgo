@@ -3,7 +3,13 @@
     <title>anthropics/claude-code CHANGELOG.md</title>
     <link>https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md</link>
     <description>The commit history of the CHANGELOG.md in the anthropics/claude-code repository.</description>
-    <pubDate>Wed, 09 Dec 2026 08:01:15 +0000</pubDate>
+    <pubDate>Thu, 10 Dec 2026 11:36:32 +0000</pubDate>
+    <item>
+      <title>chore: Update CHANGELOG.md and feed.xml</title>
+      <link>https://github.com/anthropics/claude-code/commit/4278391cc7541415b7cb30a2789a93fdc133aa5d</link>
+      <description>chore: Update CHANGELOG.md and feed.xml</description>
+      <pubDate>Wed, 09 Dec 2026 20:25:20 +0000</pubDate>
+    </item>
     <item>
       <title>chore: Update CHANGELOG.md and feed.xml</title>
       <link>https://github.com/anthropics/claude-code/commit/336c0d37e88fcd77e846340cb8bd67ab2c50405f</link>
@@ -27,12 +33,6 @@
       <link>https://github.com/anthropics/claude-code/commit/d0f20d0b76d8bf6deb20e466812da7cc7190ab27</link>
       <description>chore: Update CHANGELOG.md and feed.xml&#xA;&#xA;Fixes #91414&#xA;Fixes #95489&#xA;Fixes #103638</description>
       <pubDate>Thu, 03 Dec 2026 20:15:51 +0000</pubDate>
-    </item>
-    <item>
-      <title>chore: Update CHANGELOG.md and feed.xml</title>
-      <link>https://github.com/anthropics/claude-code/commit/82f1e0093d89ad6ab5f999f42b2f9c4d682ccd50</link>
-      <description>chore: Update CHANGELOG.md and feed.xml</description>
-      <pubDate>Thu, 03 Dec 2026 00:17:10 +0000</pubDate>
     </item>
   </channel>
 </rss>
