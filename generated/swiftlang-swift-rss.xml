@@ -3,7 +3,7 @@
     <title>swiftlang/swift CHANGELOG.md</title>
     <link>https://github.com/swiftlang/swift/blob/main/CHANGELOG.md</link>
     <description>The commit history of the CHANGELOG.md in the swiftlang/swift repository.</description>
-    <pubDate>Thu, 10 Dec 2026 11:36:32 +0000</pubDate>
+    <pubDate>Fri, 11 Dec 2026 12:22:00 +0000</pubDate>
     <item>
       <title>move to UpcomingFeature ObjCAsyncBridgeImmediateTask</title>
       <link>https://github.com/swiftlang/swift/commit/0c116b58a13726a696314d6ba9640fa613a9eb4a</link>
