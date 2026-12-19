@@ -3,7 +3,13 @@
     <title>swiftlang/swift CHANGELOG.md</title>
     <link>https://github.com/swiftlang/swift/blob/main/CHANGELOG.md</link>
     <description>The commit history of the CHANGELOG.md in the swiftlang/swift repository.</description>
-    <pubDate>Fri, 18 Dec 2026 02:48:55 +0000</pubDate>
+    <pubDate>Sat, 19 Dec 2026 02:45:37 +0000</pubDate>
+    <item>
+      <title>[Concurrency] Implement SE-0568: Task cancellation scopes This PR implemen...</title>
+      <link>https://github.com/swiftlang/swift/commit/091761edce687d51735a52a60a9127f1335ede16</link>
+      <description>[Concurrency] Implement SE-0568: Task cancellation scopes&#xA;&#xA;This PR implements [SE-0568: Task cancellation scopes](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0568-task-cancellation-scopes.md).&#xA;&#xA;`withTaskCancellationScope` and `TaskCancellationScope` were available as SPI to implement `withDeadline`. This PR makes them public API and changes them to match the proposal:&#xA;&#xA;- `TaskCancellationScope` is now `Copyable` and `Sendable`. It stays `~Escapable`, so it can&#39;t outlive the record of the scope in the task.&#xA;- `TaskCancellationScope` has a new `cancellationReason` property.&#xA;- A new synchronous `withTaskCancellationScope` overload. Outside of a task, the scope has no effect.&#xA;- `swift_task_cancellationScopeGetIsCancelledWithReason` replaces `swift_task_cancellationScopeIsCancelled`. It returns the cancelled flag and the reason in one word, the same as `swift_task_getIsCancelledWithReason`.&#xA;- The owning task pointer of a scope record is now signed with pointer authentication, since other threads reach the record through a `TaskCancellationScope`.&#xA;&#xA;The new benchmarks compare a scope with a task group that runs the operation in a child task:&#xA;&#xA;| Benchmark                                      | Time (ns) |&#xA;|------------------------------------------------|----------:|&#xA;| TaskCancellation.ScopeEnter                    |      16.1 |&#xA;| TaskCancellation.ScopeEnterNested4 (per scope) |      16.8 |&#xA;| TaskCancellation.ShieldEnter                   |      16.2 |&#xA;| TaskCancellation.ScopeCancel                   |      37.3 |&#xA;| TaskCancellation.ScopeCancelWithHandler        |      50.7 |&#xA;| TaskCancellation.ScopeReadState (2 reads)      |      36.6 |&#xA;| TaskCancellation.TaskGroupCancel               |     724.3 |&#xA;| TaskIsCancelled.FastPath                       |       4.2 |&#xA;| TaskIsCancelled.ShieldOnly                     |       4.2 |&#xA;| TaskIsCancelled.InScopeUncancelled             |       9.5 |&#xA;| TaskIsCancelled.InScopeCancelled               |       9.1 |&#xA;| TaskIsCancelled.InScopeInnerShield             |       9.2 |&#xA;| TaskIsCancelled.InScopeOuterShield             |       9.2 |&#xA;&#xA;Cancelling a scope is about 19 times faster than cancelling a child task in a task group.</description>
+      <pubDate>Thu, 17 Dec 2026 08:13:11 +0000</pubDate>
+    </item>
     <item>
       <title>[~Copyable Casting] Enable SE-0572 by default This enables the feature, re...</title>
       <link>https://github.com/swiftlang/swift/commit/7f15a616b8b1bfb1a6748465e7ea7fb5bdff5329</link>
@@ -27,12 +33,6 @@
       <link>https://github.com/swiftlang/swift/commit/91908adc10cc75023e4de6a4d4629002db707473</link>
       <description>[changelog] Describe SE-0558 (#94573)&#xA;&#xA;Changelog entry for&#xA;[SE-0558](https://swiftlang.github.io/swift-evolution/#?proposal=SE-0558),&#xA;implemented in https://github.com/swiftlang/swift/pull/92466</description>
       <pubDate>Tue, 01 Dec 2026 09:41:03 +0000</pubDate>
-    </item>
-    <item>
-      <title>Add note about SE-0552 to the changelog. (#94812)</title>
-      <link>https://github.com/swiftlang/swift/commit/5a48d75030ad298346dadd790f11cfd755285512</link>
-      <description>Add note about SE-0552 to the changelog. (#94812)</description>
-      <pubDate>Tue, 01 Dec 2026 00:29:18 +0000</pubDate>
     </item>
   </channel>
 </rss>

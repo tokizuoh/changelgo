@@ -3,7 +3,13 @@
     <title>anthropics/claude-code CHANGELOG.md</title>
     <link>https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md</link>
     <description>The commit history of the CHANGELOG.md in the anthropics/claude-code repository.</description>
-    <pubDate>Fri, 18 Dec 2026 02:48:56 +0000</pubDate>
+    <pubDate>Sat, 19 Dec 2026 02:45:37 +0000</pubDate>
+    <item>
+      <title>chore: Update CHANGELOG.md and feed.xml Fixes #73837 Fixes #81842 Fixes #8...</title>
+      <link>https://github.com/anthropics/claude-code/commit/fbe9d926ef1009f0e584ff97c4c9126771349f2c</link>
+      <description>chore: Update CHANGELOG.md and feed.xml&#xA;&#xA;Fixes #73837&#xA;Fixes #81842&#xA;Fixes #85473&#xA;Fixes #89161&#xA;Fixes #93710&#xA;Fixes #96982&#xA;Fixes #99650&#xA;Fixes #100990&#xA;Fixes #101029&#xA;Fixes #102304&#xA;Fixes #102379&#xA;Fixes #103206&#xA;Fixes #103308&#xA;Fixes #105395&#xA;Fixes #110876&#xA;Fixes #114158&#xA;Fixes #115958&#xA;Fixes #118110</description>
+      <pubDate>Fri, 18 Dec 2026 20:34:20 +0000</pubDate>
+    </item>
     <item>
       <title>chore: Update CHANGELOG.md and feed.xml Fixes #98592 Fixes #99832 Fixes #1...</title>
       <link>https://github.com/anthropics/claude-code/commit/d7e930fd347c22433e4408ac1922c162be0bfa16</link>
@@ -27,12 +33,6 @@
       <link>https://github.com/anthropics/claude-code/commit/dfc8d8828fe365700ffd4bda3100dfdd5d38d4b9</link>
       <description>chore: Update CHANGELOG.md and feed.xml&#xA;&#xA;Fixes #103055&#xA;Fixes #108089&#xA;Fixes #109252</description>
       <pubDate>Wed, 16 Dec 2026 18:14:29 +0000</pubDate>
-    </item>
-    <item>
-      <title>chore: Update CHANGELOG.md and feed.xml Fixes #91929 Fixes #115140 Fixes #...</title>
-      <link>https://github.com/anthropics/claude-code/commit/074abf576a58922e3430bad3def0553dec5e4ae6</link>
-      <description>chore: Update CHANGELOG.md and feed.xml&#xA;&#xA;Fixes #91929&#xA;Fixes #115140&#xA;Fixes #116867</description>
-      <pubDate>Tue, 15 Dec 2026 20:06:24 +0000</pubDate>
     </item>
   </channel>
 </rss>
